@@ -24,10 +24,11 @@ jobs:
     - uses: actions/checkout@v4
     - name: Trivy Installation
       run: |
-        curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
-        sudo sh -s -- -b /usr/local/bin
-        trivy --version
-        
+         curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+    - name: Verify Trivy installation
+      run: trivy --version
+
+    
     - name : Trivy fs Scan
       run: trivy fs --format table -o fs-report.json .
 
